@@ -1,0 +1,1089 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aula Objetiva: Loja Virtual com HostGator + Softaculous + PrestaShop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    :root {
+      --bg: #f4f7f1;
+      --ink: #162126;
+      --muted: #5f6f77;
+      --line: #d6e3dc;
+      --panel: rgba(255, 255, 255, 0.95);
+      --brand: #0b7a75;
+      --brand-soft: #dbf4f2;
+      --accent: #ef7c2d;
+      --accent-soft: #ffeddc;
+      --dark: #102f43;
+      --dark-soft: #dfefff;
+      --success-soft: #e4f6e8;
+      --warning-soft: #fff3d5;
+    }
+
+    body {
+      font-family: "Source Sans 3", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #dff5ef 0%, transparent 25%),
+        radial-gradient(circle at 85% 15%, #ffe6d2 0%, transparent 22%),
+        radial-gradient(circle at 50% 100%, #dceaff 0%, transparent 30%),
+        var(--bg);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    .navbar {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(214, 227, 220, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero,
+    .surface {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 24px;
+      box-shadow: 0 18px 44px rgba(16, 47, 67, 0.08);
+    }
+
+    .hero {
+      padding: 2.25rem;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(246, 255, 252, 0.94)),
+        var(--panel);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -90px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(11, 122, 117, 0.12), rgba(11, 122, 117, 0));
+      pointer-events: none;
+    }
+
+    .surface {
+      padding: 1.5rem;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #bfded8;
+      background: #eef9f7;
+      color: #0c5f5b;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .metric-card,
+    .step-card,
+    .config-card,
+    .spotlight-card,
+    .error-card {
+      height: 100%;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 12px 24px rgba(16, 47, 67, 0.05);
+    }
+
+    .metric-card {
+      padding: 1.15rem;
+    }
+
+    .metric-value {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1.55rem;
+      line-height: 1;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .badge-soft {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .badge-accent {
+      background: var(--accent-soft);
+      color: #b35814;
+    }
+
+    .badge-dark {
+      background: var(--dark-soft);
+      color: #23517a;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 1rem 1rem 1rem 4.4rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: 1.25rem;
+      top: 1rem;
+      bottom: -1rem;
+      width: 2px;
+      background: linear-gradient(180deg, #0b7a75, rgba(11, 122, 117, 0.05));
+    }
+
+    .timeline-item:last-child::before {
+      display: none;
+    }
+
+    .time-pill {
+      position: absolute;
+      left: 0.7rem;
+      top: 1rem;
+      width: 2.1rem;
+      height: 2.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), #18a39b);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      z-index: 1;
+    }
+
+    .cost-table th,
+    .cost-table td {
+      vertical-align: middle;
+    }
+
+    .note-box,
+    .alert-box {
+      border-radius: 20px;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--line);
+    }
+
+    .note-box {
+      background: var(--success-soft);
+    }
+
+    .alert-box {
+      background: var(--warning-soft);
+    }
+
+    .accordion-button {
+      font-weight: 700;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    .accordion-button:not(.collapsed) {
+      color: var(--brand);
+      background: #f4fffd;
+      box-shadow: none;
+    }
+
+    .accordion-item {
+      border: 1px solid var(--line);
+      border-radius: 18px !important;
+      overflow: hidden;
+      margin-bottom: 0.9rem;
+    }
+
+    .step-number {
+      width: 42px;
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--dark), #2e617f);
+      color: #fff;
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 1rem;
+    }
+
+    .config-card {
+      padding: 1.2rem;
+    }
+
+    .config-card ul,
+    .step-card ul,
+    .spotlight-card ul {
+      margin-bottom: 0;
+      padding-left: 1.1rem;
+    }
+
+    .step-card,
+    .spotlight-card {
+      padding: 1.2rem;
+    }
+
+    .error-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .error-card {
+      padding: 1rem;
+      background: linear-gradient(180deg, #fff9f3 0%, #ffffff 100%);
+    }
+
+    .calculator {
+      background: linear-gradient(135deg, rgba(223, 239, 255, 0.88), rgba(255, 246, 235, 0.92));
+    }
+
+    .result-box {
+      border-radius: 22px;
+      padding: 1.3rem;
+      background: #0f2f42;
+      color: #fff;
+      min-height: 100%;
+    }
+
+    .result-box .result-value {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid rgba(214, 227, 220, 0.7);
+    }
+
+    .checklist-item:last-child {
+      border-bottom: none;
+    }
+
+    .checklist-item input {
+      margin-top: 0.15rem;
+      width: 1.1rem;
+      height: 1.1rem;
+      accent-color: var(--brand);
+    }
+
+    .source-list li + li {
+      margin-top: 0.65rem;
+    }
+
+    .footer-box {
+      border-top: 1px solid rgba(214, 227, 220, 0.8);
+      padding-top: 1rem;
+    }
+
+    @media (max-width: 767.98px) {
+      .hero {
+        padding: 1.5rem;
+      }
+
+      .timeline-item {
+        padding-left: 3.8rem;
+      }
+
+      .error-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#topo">🛒 Aula de Loja Virtual</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuAula" aria-controls="menuAula" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menuAula">
+        <ul class="navbar-nav ms-auto gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#visao-geral">Visão Geral</a></li>
+          <li class="nav-item"><a class="nav-link" href="#custos">Custos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#passo-a-passo">Passo a Passo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#configuracoes">Configurações</a></li>
+          <li class="nav-item"><a class="nav-link" href="#checklist">Checklist</a></li>
+          <li class="nav-item"><a class="nav-link" href="#fontes">Fontes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-4 py-lg-5" id="topo">
+    <section class="hero mb-4 mb-lg-5">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-8">
+          <span class="badge-soft mb-3">Tema: Negócios Digitais para Marketing</span>
+          <h1 class="display-5 mb-3">Como colocar uma loja virtual online em até 40 minutos 🚀</h1>
+          <p class="lead mb-4">
+            Aula objetiva para mostrar, na prática, como publicar uma loja virtual usando
+            <strong>HostGator Brasil</strong>, <strong>cPanel</strong>, <strong>Softaculous</strong> e o app
+            <strong>PrestaShop</strong>, com foco em visão de negócio, custos e configurações iniciais.
+          </p>
+          <div class="d-flex flex-wrap gap-2 mb-4">
+            <span class="chip">⏱️ Aula máxima: 40 min</span>
+            <span class="chip">🧰 Fluxo real de mercado</span>
+            <span class="chip">📣 Linguagem simples para Marketing</span>
+            <span class="chip">🔒 HTTPS + confiança da loja</span>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="note-box h-100">
+                <h2 class="h5">🎯 Objetivo da aula</h2>
+                <p class="mb-0">Ao final, você vai entender o que precisa ser comprado, como instalar a loja e quais ajustes mínimos são indispensáveis antes de divulgar o site.</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="alert-box h-100">
+                <h2 class="h5">⚠️ Atenção técnica importante</h2>
+                <p class="mb-0">Para usar o <strong>Softaculous</strong>, é preciso contratar um plano da HostGator com <strong>cPanel</strong>. Planos <strong>WordPress</strong> e <strong>Criador de Sites</strong> não seguem esse fluxo.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="surface">
+            <h2 class="h4 mb-3">🧭 O que você vai aprender</h2>
+            <ol class="mb-0 ps-3">
+              <li>O que comprar para subir a loja.</li>
+              <li>Como acessar o cPanel na HostGator.</li>
+              <li>Como instalar o PrestaShop pelo Softaculous.</li>
+              <li>Como fazer as primeiras configurações da loja.</li>
+              <li>Quais pontos revisar antes de colocar tráfego e vender.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4 mb-lg-5" id="visao-geral">
+      <div class="row g-3 g-lg-4">
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge-soft">Hospedagem</span>
+              <span>🏠</span>
+            </div>
+            <div class="metric-value mb-2">R$ 37,39/mês*</div>
+            <p class="muted mb-0">Referência oficial do plano <strong>HostGator Plus</strong>, com cPanel e SSL incluso.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge-accent badge-soft">Domínio</span>
+              <span>🌐</span>
+            </div>
+            <div class="metric-value mb-2">R$ 9,99*</div>
+            <p class="muted mb-0">Referência oficial para <strong>.com.br</strong> no primeiro ano, conforme condições promocionais da HostGator.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge-dark badge-soft">Instalador</span>
+              <span>⚙️</span>
+            </div>
+            <div class="metric-value mb-2">R$ 0</div>
+            <p class="muted mb-0">O <strong>Softaculous</strong> já vem incluído nos planos compartilhados com cPanel.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+          <div class="metric-card">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+              <span class="badge-soft">Plataforma</span>
+              <span>🛍️</span>
+            </div>
+            <div class="metric-value mb-2">R$ 0</div>
+            <p class="muted mb-0">O <strong>PrestaShop</strong> é open source, sem mensalidade de licença e sem comissão sobre vendas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4 mb-lg-5">
+      <div class="surface">
+        <span class="badge-accent badge-soft">🧠 Tradução para Marketing</span>
+        <h2 class="h3 mt-2">Como entender cada serviço sem complicação</h2>
+        <p class="muted mb-4">Antes de instalar a loja, vale reconhecer o papel de cada peça da estrutura.</p>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-3">
+            <div class="step-card">
+              <h3 class="h5">🌐 Domínio</h3>
+              <p class="mb-0">É o endereço da marca na internet. Exemplo: <strong>sualoja.com.br</strong>.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="step-card">
+              <h3 class="h5">🏠 Hospedagem</h3>
+              <p class="mb-0">É o espaço onde ficam os arquivos, imagens, banco de dados e o painel da loja.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="step-card">
+              <h3 class="h5">⚙️ Softaculous</h3>
+              <p class="mb-0">É o instalador automático. Ele acelera a implantação e reduz trabalho técnico manual.</p>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="step-card">
+              <h3 class="h5">🛒 PrestaShop</h3>
+              <p class="mb-0">É o sistema da loja virtual: catálogo, carrinho, pedidos, frete, pagamento e relatórios.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4 mb-lg-5" id="custos">
+      <div class="row g-4">
+        <div class="col-xl-7">
+          <div class="surface h-100">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+              <div>
+                <span class="badge-soft">💸 Custos principais</span>
+                <h2 class="h3 mt-2 mb-0">O que precisa ser adquirido</h2>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="table align-middle cost-table">
+                <thead class="table-light">
+                  <tr>
+                    <th>Item</th>
+                    <th>Para que serve</th>
+                    <th>Custo de referência</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Hospedagem HostGator Plus</strong></td>
+                    <td>Hospeda a loja, oferece cPanel, SSL grátis e instalador automático.</td>
+                    <td><strong>R$ 37,39/mês*</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Domínio .com.br</strong></td>
+                    <td>Endereço principal da marca.</td>
+                    <td><strong>R$ 9,99 no 1º ano*</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Softaculous</strong></td>
+                    <td>Instalador automático do PrestaShop.</td>
+                    <td><strong>R$ 0</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>PrestaShop</strong></td>
+                    <td>Plataforma da loja virtual.</td>
+                    <td><strong>R$ 0</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>SSL</strong></td>
+                    <td>Ativa o cadeado HTTPS e aumenta a confiança.</td>
+                    <td><strong>R$ 0 no Plus</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tema e módulos extras</strong></td>
+                    <td>Melhoram visual, meios de pagamento e integrações.</td>
+                    <td><strong>Variável / opcional</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="alert-box mt-3">
+              <strong>Observação didática:</strong> os preços acima são <strong>valores promocionais de referência</strong> consultados em
+              <strong>17/03/2026</strong>. Em hospedagem, a cobrança costuma ser feita por ciclo anual ou plurianual, e a renovação pode ter outro valor.
+            </div>
+          </div>
+        </div>
+        <div class="col-xl-5">
+          <div class="surface calculator h-100">
+            <span class="badge-dark badge-soft">🧮 Simulador rápido</span>
+            <h2 class="h3 mt-2">Estimativa de investimento inicial</h2>
+            <p class="muted">Use este bloco para visualizar que o custo obrigatório é pequeno, mas personalizações podem elevar o orçamento.</p>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label fw-semibold" for="hostingPrice">Hospedagem mensal de referência</label>
+                <div class="input-group">
+                  <span class="input-group-text">R$</span>
+                  <input class="form-control" id="hostingPrice" type="number" min="0" step="0.01" value="37.39">
+                </div>
+                <div class="form-text">Valor mensal do plano usado neste exemplo.</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="domainPrice">Domínio</label>
+                <div class="input-group">
+                  <span class="input-group-text">R$</span>
+                  <input class="form-control" id="domainPrice" type="number" min="0" step="0.01" value="9.99">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="themePrice">Tema premium opcional</label>
+                <div class="input-group">
+                  <span class="input-group-text">R$</span>
+                  <input class="form-control" id="themePrice" type="number" min="0" step="0.01" value="0">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="modulePrice">Módulos extras opcionais</label>
+                <div class="input-group">
+                  <span class="input-group-text">R$</span>
+                  <input class="form-control" id="modulePrice" type="number" min="0" step="0.01" value="0">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold" for="servicePrice">Serviço de configuração opcional</label>
+                <div class="input-group">
+                  <span class="input-group-text">R$</span>
+                  <input class="form-control" id="servicePrice" type="number" min="0" step="0.01" value="0">
+                </div>
+              </div>
+            </div>
+            <div class="row g-3 mt-1">
+              <div class="col-lg-7">
+                <div class="result-box">
+                  <div class="small text-white-50 mb-2">Estimativa do 1º ano</div>
+                  <div class="result-value mb-2" id="costTotal">R$ 458,67</div>
+                  <p class="mb-0 text-white-50">Cálculo: 12 meses de hospedagem + domínio + custos opcionais definidos acima.</p>
+                </div>
+              </div>
+              <div class="col-lg-5">
+                <div class="step-card h-100">
+                  <h3 class="h5">📌 Leitura correta do custo</h3>
+                  <ul>
+                    <li>Obrigatório: domínio + hospedagem.</li>
+                    <li>Incluso: SSL + Softaculous.</li>
+                    <li>Sem licença: PrestaShop.</li>
+                    <li>Opcional: tema, módulos e apoio técnico.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="mb-4 mb-lg-5" id="passo-a-passo">
+      <div class="surface">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="badge-soft">🛠️ Tutorial completo</span>
+            <h2 class="h3 mt-2 mb-0">Passo a passo: do zero até a loja no ar</h2>
+          </div>
+          <button class="btn btn-outline-dark btn-sm" id="expandAllBtn" type="button">Expandir/recolher etapas</button>
+        </div>
+        <div class="accordion" id="tutorialAccordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#stepOne" aria-expanded="true" aria-controls="stepOne">
+                <span class="step-number me-3">1</span> Escolher o domínio e o plano correto
+              </button>
+            </h3>
+            <div id="stepOne" class="accordion-collapse collapse show" data-bs-parent="#tutorialAccordion">
+              <div class="accordion-body">
+                <p><strong>O que fazer:</strong> definir o nome da marca e contratar um plano da HostGator que tenha <strong>cPanel</strong>.</p>
+                <ul>
+                  <li>Para a aula, trabalhe com o exemplo: <strong>minhalojademoda.com.br</strong>.</li>
+                  <li>Pense no domínio como a “fachada” digital da marca: ele deve ser curto, memorável e coerente com o posicionamento.</li>
+                  <li>No HostGator, prefira um plano compartilhado com cPanel, como <strong>Start, P, M, Turbo, Business ou Plus</strong>.</li>
+                  <li>Se a proposta é loja virtual, o plano <strong>Plus</strong> é uma boa referência porque já comunica foco empresarial e traz SSL incluído.</li>
+                </ul>
+                <div class="alert-box mt-3">
+                  <strong>Erro comum:</strong> contratar um plano WordPress achando que ele dará o mesmo fluxo. Para usar <strong>Softaculous</strong>, você precisa de <strong>cPanel</strong>.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stepTwo" aria-expanded="false" aria-controls="stepTwo">
+                <span class="step-number me-3">2</span> Contratar domínio e hospedagem
+              </button>
+            </h3>
+            <div id="stepTwo" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+              <div class="accordion-body">
+                <p><strong>Fluxo recomendado:</strong> comprar domínio e hospedagem juntos reduz atrito e facilita configuração de DNS e SSL.</p>
+                <ul>
+                  <li>Acesse a página da HostGator e pesquise a disponibilidade do domínio.</li>
+                  <li>Escolha o plano de hospedagem com cPanel.</li>
+                  <li>Ao finalizar a compra, observe ciclo de pagamento, preço promocional e valor de renovação.</li>
+                  <li>Guarde os dados de acesso do Portal do Cliente e do cPanel.</li>
+                </ul>
+                <div class="note-box mt-3">
+                  Se o domínio for registrado na própria HostGator, em muitos cenários o DNS e o SSL são ajustados automaticamente. Se o domínio estiver em outro provedor, será necessário apontá-lo manualmente.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stepThree" aria-expanded="false" aria-controls="stepThree">
+                <span class="step-number me-3">3</span> Acessar o cPanel na HostGator
+              </button>
+            </h3>
+            <div id="stepThree" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+              <div class="accordion-body">
+                <p><strong>Caminho de acesso:</strong> Portal do Cliente → área da hospedagem → botão <strong>cPanel</strong>.</p>
+                <ul>
+                  <li>No painel, você encontra arquivos, banco de dados, e-mail e instaladores.</li>
+                  <li>Também é possível acessar via <strong>seudominio.com.br/cpanel</strong>.</li>
+                  <li>Pense no cPanel como o “centro operacional” da hospedagem.</li>
+                </ul>
+                <div class="step-card mt-3">
+                  <h4 class="h6">💡 Ideia principal</h4>
+                  <p class="mb-0">Você não precisa programar a loja manualmente. O painel e o instalador automático reduzem bastante o tempo de implantação.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stepFour" aria-expanded="false" aria-controls="stepFour">
+                <span class="step-number me-3">4</span> Abrir o Softaculous e localizar o PrestaShop
+              </button>
+            </h3>
+            <div id="stepFour" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+              <div class="accordion-body">
+                <p><strong>No cPanel:</strong> procure por <strong>Softaculous Apps Installer</strong>.</p>
+                <ul>
+                  <li>Abra o instalador automático.</li>
+                  <li>Na busca do Softaculous, digite <strong>PrestaShop</strong>.</li>
+                  <li>Clique no aplicativo e depois em <strong>Instalar</strong> ou <strong>Install Now</strong>.</li>
+                </ul>
+                <div class="note-box mt-3">
+                  O Softaculous automatiza a criação da estrutura do site, o banco de dados e boa parte da configuração inicial. Isso economiza tempo e reduz erros técnicos.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stepFive" aria-expanded="false" aria-controls="stepFive">
+                <span class="step-number me-3">5</span> Preencher a instalação do PrestaShop
+              </button>
+            </h3>
+            <div id="stepFive" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+              <div class="accordion-body">
+                <p><strong>Campos mais importantes da instalação:</strong></p>
+                <ul>
+                  <li><strong>Protocolo:</strong> use <strong>https://</strong> quando o SSL já estiver ativo.</li>
+                  <li><strong>Domínio:</strong> selecione o domínio correto da loja.</li>
+                  <li><strong>Diretório:</strong> deixe em branco se a loja será aberta direto no domínio principal; use algo como <strong>loja</strong> apenas se quiser instalar em subpasta.</li>
+                  <li><strong>Store Name:</strong> nome visível da loja.</li>
+                  <li><strong>Admin Username, Password e E-mail:</strong> seus dados de acesso ao painel.</li>
+                  <li><strong>Idioma:</strong> configure em português, quando disponível.</li>
+                </ul>
+                <div class="alert-box mt-3">
+                  Se o certificado SSL ainda não estiver propagado, faça a instalação com cuidado e valide depois o acesso seguro. O ideal em loja real é publicar já com HTTPS ativo.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stepSix" aria-expanded="false" aria-controls="stepSix">
+                <span class="step-number me-3">6</span> Finalizar instalação e entrar na loja
+              </button>
+            </h3>
+            <div id="stepSix" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+              <div class="accordion-body">
+                <p>Após clicar em <strong>Install</strong>, o Softaculous prepara a loja e entrega dois acessos:</p>
+                <ul>
+                  <li><strong>Front-office:</strong> o site que o cliente vê.</li>
+                  <li><strong>Back-office:</strong> o painel administrativo do PrestaShop.</li>
+                </ul>
+                <p class="mb-0">Entre no painel administrativo para começar as configurações iniciais da loja.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#stepSeven" aria-expanded="false" aria-controls="stepSeven">
+                <span class="step-number me-3">7</span> Ajustar DNS, HTTPS e disponibilidade
+              </button>
+            </h3>
+            <div id="stepSeven" class="accordion-collapse collapse" data-bs-parent="#tutorialAccordion">
+              <div class="accordion-body">
+                <ul>
+                  <li>Se domínio e hospedagem foram comprados juntos na HostGator, normalmente a configuração fica mais simples.</li>
+                  <li>Se o domínio estiver em outro provedor, faça o apontamento DNS para a hospedagem.</li>
+                  <li>Considere o prazo de propagação DNS, que pode levar <strong>até 24 horas</strong>.</li>
+                  <li>Só inicie campanhas quando a loja estiver carregando corretamente com <strong>HTTPS</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4 mb-lg-5" id="configuracoes">
+      <div class="surface">
+        <span class="badge-soft">⚙️ Primeiros ajustes no PrestaShop</span>
+        <h2 class="h3 mt-2">Configurações iniciais que você precisa revisar</h2>
+        <p class="muted mb-4">Se você dominar estes blocos, já consegue enxergar o processo completo de entrada de uma loja no mercado.</p>
+        <div class="row g-3 g-lg-4">
+          <div class="col-md-6 col-xl-4">
+            <article class="config-card">
+              <h3 class="h5">🎨 Aparência e identidade</h3>
+              <ul>
+                <li>Abra <strong>Appearance &gt; Theme and Logo</strong>.</li>
+                <li>Troque logo da loja, e-mail e fatura.</li>
+                <li>Inclua favicon.</li>
+                <li>A identidade visual precisa transmitir confiança desde o primeiro acesso.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="config-card">
+              <h3 class="h5">🌎 Idioma, moeda e localização</h3>
+              <ul>
+                <li>Revise idioma padrão da loja.</li>
+                <li>Confirme a moeda principal em <strong>BRL</strong>.</li>
+                <li>Importe pacotes de localização quando necessário.</li>
+                <li>A localização afeta moeda, idioma, unidades e impostos.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="config-card">
+              <h3 class="h5">📦 Catálogo e produto</h3>
+              <ul>
+                <li>Crie pelo menos <strong>1 categoria</strong>.</li>
+                <li>Cadastre <strong>1 produto</strong> com foto, preço, descrição e estoque.</li>
+                <li>O sistema permite produtos físicos, digitais, packs e variações.</li>
+                <li>A ficha do produto é uma peça importante de conversão.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="config-card">
+              <h3 class="h5">💳 Pagamentos</h3>
+              <ul>
+                <li>Abra <strong>Payment &gt; Payment Methods</strong>.</li>
+                <li>A loja pode trazer métodos padrão já instalados.</li>
+                <li>Novos meios de pagamento exigem módulos compatíveis.</li>
+                <li>Em uma operação real, escolher um gateway adequado ao Brasil é obrigatório.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="config-card">
+              <h3 class="h5">🚚 Frete e transportadoras</h3>
+              <ul>
+                <li>Abra <strong>Shipping &gt; Carriers</strong>.</li>
+                <li>Cadastre pelo menos uma transportadora.</li>
+                <li>Defina nome, regiões atendidas e regra de preço/peso.</li>
+                <li>Frete mal configurado reduz bastante a conversão.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="col-md-6 col-xl-4">
+            <article class="config-card">
+              <h3 class="h5">🧾 Impostos e segurança</h3>
+              <ul>
+                <li>Revise <strong>International &gt; Taxes</strong>.</li>
+                <li>Ative regras tributárias conforme o país ou operação da loja.</li>
+                <li>Cheque URL com <strong>https://</strong>.</li>
+                <li>Troque a senha do administrador por uma senha forte.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="mb-4 mb-lg-5">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="surface h-100">
+            <span class="badge-accent badge-soft">👀 O que observar</span>
+            <h2 class="h3 mt-2">Como ler cada etapa</h2>
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="time-pill">A</span>
+                <h3 class="h5">Antes da instalação</h3>
+                <p class="mb-0">Aqui você identifica a base do projeto: domínio, hospedagem e plataforma de e-commerce.</p>
+              </article>
+              <article class="timeline-item">
+                <span class="time-pill">B</span>
+                <h3 class="h5">Ao abrir o cPanel</h3>
+                <p class="mb-0">Neste ponto, fica claro onde a infraestrutura do site é administrada.</p>
+              </article>
+              <article class="timeline-item">
+                <span class="time-pill">C</span>
+                <h3 class="h5">Ao usar o Softaculous</h3>
+                <p class="mb-0">Você percebe como o instalador reduz etapas técnicas e agiliza a publicação da loja.</p>
+              </article>
+              <article class="timeline-item">
+                <span class="time-pill">D</span>
+                <h3 class="h5">Ao configurar o PrestaShop</h3>
+                <p class="mb-0">É aqui que a operação começa a ganhar forma: catálogo, confiança, frete, pagamento e estrutura de venda.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="surface h-100">
+            <span class="badge-dark badge-soft">📣 Pontos principais para Marketing</span>
+            <h2 class="h3 mt-2">O que mais impacta percepção e conversão</h2>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <div class="spotlight-card">
+                  <h3 class="h6">🔍 Nome e SEO</h3>
+                  <p class="mb-0">Domínio coerente, títulos claros e descrições de produto bem escritas ajudam a loja a ser encontrada.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="spotlight-card">
+                  <h3 class="h6">📱 Experiência mobile</h3>
+                  <p class="mb-0">A maior parte do tráfego vem do celular. Se a loja não estiver boa no mobile, a campanha perde eficiência.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="spotlight-card">
+                  <h3 class="h6">💬 Confiança</h3>
+                  <p class="mb-0">HTTPS, logo, páginas de contato, política de trocas e meios de pagamento conhecidos aumentam credibilidade.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="spotlight-card">
+                  <h3 class="h6">🚚 Frete</h3>
+                  <p class="mb-0">Frete mal explicado ou muito caro derruba a compra no checkout, mesmo quando o produto é bom.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="spotlight-card">
+                  <h3 class="h6">📸 Produto vende com imagem</h3>
+                  <p class="mb-0">Foto, preço, estoque e benefícios do produto precisam estar claros. Isso é argumento comercial, não detalhe técnico.</p>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="spotlight-card">
+                  <h3 class="h6">📈 Lançamento</h3>
+                  <p class="mb-0">Só vale investir em mídia quando a loja já foi testada, inclusive com pedido simulado, frete e pagamento.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4 mb-lg-5" id="checklist">
+      <div class="row g-4">
+        <div class="col-lg-7">
+          <div class="surface h-100">
+            <span class="badge-soft">✅ Checklist final</span>
+            <h2 class="h3 mt-2">Antes de considerar a loja pronta</h2>
+            <div class="progress mb-3" role="progressbar" aria-label="Progresso do checklist" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="progress-bar bg-success" id="checklistProgress" style="width: 0%">0%</div>
+            </div>
+            <div id="checklistItems">
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>Domínio configurado</strong><br><span class="muted">A loja abre no endereço certo.</span></span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>HTTPS funcionando</strong><br><span class="muted">O cadeado aparece no navegador.</span></span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>Logo e identidade aplicados</strong><br><span class="muted">A loja já parece uma marca, não um template bruto.</span></span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>Categoria e produto publicados</strong><br><span class="muted">Há algo real para o cliente visualizar e comprar.</span></span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>Pagamento revisado</strong><br><span class="muted">O método está ativo ou existe um plano claro para integração.</span></span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>Frete configurado</strong><br><span class="muted">Há uma transportadora e uma lógica mínima de entrega.</span></span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>Páginas institucionais criadas</strong><br><span class="muted">Contato, políticas e informações básicas da operação.</span></span>
+              </label>
+              <label class="checklist-item">
+                <input type="checkbox">
+                <span><strong>Pedido teste realizado</strong><br><span class="muted">Fluxo de carrinho e checkout foi validado.</span></span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="surface h-100">
+            <span class="badge-accent badge-soft">🚫 Evite estes erros</span>
+            <h2 class="h3 mt-2">Falhas comuns em projetos iniciantes</h2>
+            <div class="error-grid">
+              <article class="error-card">
+                <h3 class="h6">1. Plano errado</h3>
+                <p class="mb-0">Sem cPanel, o fluxo com Softaculous não acontece como mostrado aqui.</p>
+              </article>
+              <article class="error-card">
+                <h3 class="h6">2. Diretório indevido</h3>
+                <p class="mb-0">Se a loja deve abrir no domínio principal, deixe o campo diretório vazio.</p>
+              </article>
+              <article class="error-card">
+                <h3 class="h6">3. Loja sem HTTPS</h3>
+                <p class="mb-0">Sem cadeado, a percepção de confiança cai logo no primeiro acesso.</p>
+              </article>
+              <article class="error-card">
+                <h3 class="h6">4. Divulgação precoce</h3>
+                <p class="mb-0">Levar tráfego para uma loja não testada costuma gerar perda, não resultado.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-4 mb-lg-5" id="fontes">
+      <div class="surface">
+        <span class="badge-dark badge-soft">🔗 Fontes oficiais consultadas</span>
+        <h2 class="h3 mt-2">Base técnica e comercial da aula</h2>
+        <p class="muted">Consulta realizada em <strong>17/03/2026</strong>. Menus e preços podem mudar, então vale revisar os links antes de aplicar a aula novamente.</p>
+        <ol class="source-list">
+          <li><a href="https://www.hostgator.com.br/hospedagem-de-sites-plus" target="_blank" rel="noopener noreferrer">HostGator Brasil: Hospedagem Empresarial Plus</a> — preço de referência, cPanel, SSL e recursos para loja virtual.</li>
+          <li><a href="https://www.hostgator.com.br/registro-de-dominio/dominio-com-br" target="_blank" rel="noopener noreferrer">HostGator Brasil: domínio .com.br</a> — preço promocional de referência e observações sobre registro.</li>
+          <li><a href="https://suporte.hostgator.com.br/hc/pt-br/articles/30816449693459-Como-acessar-o-cPanel" target="_blank" rel="noopener noreferrer">HostGator Ajuda: como acessar o cPanel</a> — planos com e sem cPanel.</li>
+          <li><a href="https://suporte.hostgator.com.br/hc/pt-br/articles/30819236143123-Quais-programas-podem-ser-instalados-no-instalador-autom%C3%A1tico-da-HostGator-Softaculous" target="_blank" rel="noopener noreferrer">HostGator Ajuda: programas instaláveis no Softaculous</a> — confirmação de que o instalador está incluído nos planos compartilhados com cPanel.</li>
+          <li><a href="https://suporte.hostgator.com.br/hc/pt-br/articles/30823192906003-Como-instalar-a-ferramenta-PrestaShop-para-loja-virtual" target="_blank" rel="noopener noreferrer">HostGator Ajuda: instalar PrestaShop para loja virtual</a> — fluxo prático via Softaculous.</li>
+          <li><a href="https://suporte.hostgator.com.br/hc/pt-br/articles/30810621770387-Como-configurar-o-DNS-de-um-dom%C3%ADnio" target="_blank" rel="noopener noreferrer">HostGator Ajuda: configurar DNS de um domínio</a> — cenários de apontamento e automação quando aplicável.</li>
+          <li><a href="https://prestashop.com/open-source/" target="_blank" rel="noopener noreferrer">PrestaShop: Open Source Project</a> — natureza open source da plataforma.</li>
+          <li><a href="https://prestashop.com/en/download" target="_blank" rel="noopener noreferrer">PrestaShop: download / oferta self-hosted</a> — software gratuito, com custos de hospedagem e domínio assumidos pelo lojista.</li>
+          <li><a href="https://devdocs.prestashop-project.org/8/basics/installation/system-requirements/" target="_blank" rel="noopener noreferrer">PrestaShop Developer Documentation: system requirements</a> — requisitos técnicos gerais de PHP, banco e memória.</li>
+          <li><a href="https://help-center.prestashop.com/hc/en-us/articles/11637213915666-Add-a-new-product" target="_blank" rel="noopener noreferrer">PrestaShop Help Center: adicionar produto</a> — produto simples, digital, pack e com variações.</li>
+          <li><a href="https://help-center.prestashop.com/hc/en-us/articles/11640755605778-Setting-up-payment-methods" target="_blank" rel="noopener noreferrer">PrestaShop Help Center: meios de pagamento</a> — métodos padrão e módulos gratuitos/pagos.</li>
+          <li><a href="https://help-center.prestashop.com/hc/en-us/articles/115000638371--Create-a-carrier" target="_blank" rel="noopener noreferrer">PrestaShop Help Center: criar transportadora</a> — frete e logística.</li>
+          <li><a href="https://help-center.prestashop.com/hc/en-us/articles/115000595592-Logos-and-Favicon" target="_blank" rel="noopener noreferrer">PrestaShop Help Center: logos e favicon</a> — identidade visual básica da loja.</li>
+          <li><a href="https://help-center.prestashop.com/hc/en-us/articles/115000423312--Import-a-localization-pack" target="_blank" rel="noopener noreferrer">PrestaShop Help Center: importar pacote de localização</a> — idiomas, moedas e impostos.</li>
+          <li><a href="https://help-center.prestashop.com/hc/en-us/articles/115000586751-Add-a-tax" target="_blank" rel="noopener noreferrer">PrestaShop Help Center: adicionar imposto</a> — revisão tributária inicial.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="surface mb-4">
+      <span class="badge-soft">🏁 Fechamento da aula</span>
+      <h2 class="h3 mt-2">Resumo final em uma frase</h2>
+      <p class="mb-0">
+        Para colocar uma loja virtual no ar, o fluxo mínimo é:
+        <strong>comprar domínio + contratar hospedagem com cPanel + instalar o PrestaShop via Softaculous + configurar catálogo, pagamento, frete, impostos e confiança visual</strong>.
+      </p>
+      <div class="footer-box mt-4 small text-secondary">
+        Material criado para uso didático. Em projeto real, a etapa seguinte é integrar analytics, pixel, gateway de pagamento adequado ao Brasil, política de privacidade e rotina de backup/testes.
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script>
+    const currencyFormatter = new Intl.NumberFormat("pt-BR", {
+      style: "currency",
+      currency: "BRL"
+    });
+
+    const hostingPrice = document.getElementById("hostingPrice");
+    const domainPrice = document.getElementById("domainPrice");
+    const themePrice = document.getElementById("themePrice");
+    const modulePrice = document.getElementById("modulePrice");
+    const servicePrice = document.getElementById("servicePrice");
+    const costTotal = document.getElementById("costTotal");
+
+    function toNumber(value) {
+      const parsed = Number.parseFloat(value);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+
+    function updateCost() {
+      const total =
+        (toNumber(hostingPrice.value) * 12) +
+        toNumber(domainPrice.value) +
+        toNumber(themePrice.value) +
+        toNumber(modulePrice.value) +
+        toNumber(servicePrice.value);
+
+      costTotal.textContent = currencyFormatter.format(total);
+    }
+
+    [hostingPrice, domainPrice, themePrice, modulePrice, servicePrice].forEach((input) => {
+      input.addEventListener("input", updateCost);
+    });
+
+    updateCost();
+
+    const checklistContainer = document.getElementById("checklistItems");
+    const checklistBoxes = checklistContainer.querySelectorAll("input[type='checkbox']");
+    const checklistProgress = document.getElementById("checklistProgress");
+
+    function updateChecklistProgress() {
+      const checked = [...checklistBoxes].filter((box) => box.checked).length;
+      const percent = Math.round((checked / checklistBoxes.length) * 100);
+      checklistProgress.style.width = percent + "%";
+      checklistProgress.textContent = percent + "%";
+      checklistProgress.parentElement.setAttribute("aria-valuenow", percent);
+    }
+
+    checklistBoxes.forEach((box) => {
+      box.addEventListener("change", updateChecklistProgress);
+    });
+
+    updateChecklistProgress();
+
+    const expandAllBtn = document.getElementById("expandAllBtn");
+    const accordionPanels = [...document.querySelectorAll("#tutorialAccordion .accordion-collapse")];
+    let accordionExpanded = false;
+
+    expandAllBtn.addEventListener("click", () => {
+      accordionExpanded = !accordionExpanded;
+      accordionPanels.forEach((panel) => {
+        const instance = bootstrap.Collapse.getOrCreateInstance(panel, { toggle: false });
+        if (accordionExpanded) {
+          instance.show();
+        } else {
+          instance.hide();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
